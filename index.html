@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko">
+<html lang="ko" data-invitation-loading>
   <head>
     <meta name="description" content="박재현 · 박상은, 결혼합니다. 2027년 2월 14일 일요일 오후 12시 10분, 신도림 웨딩시티 8층 스타티스홀. 소중한 날, 함께해 주세요.">
     <meta property="og:type" content="website">
@@ -10,9 +10,47 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#e8e2da" />
+    <style>
+      html[data-invitation-loading] {
+        background: #f5f1ea;
+      }
+
+      html[data-invitation-loading] body {
+        margin: 0;
+        background: inherit;
+      }
+
+      #invitation-loading:not([hidden]) {
+        position: fixed;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        background: inherit;
+      }
+
+      #invitation-loading::before {
+        box-sizing: border-box;
+        width: 28px;
+        height: 28px;
+        border: 3px solid rgb(81 68 56 / 20%);
+        border-top-color: #514438;
+        border-radius: 50%;
+        content: '';
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        #invitation-loading::before {
+          animation: invitation-loading-spin 850ms linear infinite;
+        }
+      }
+
+      @keyframes invitation-loading-spin {
+        to { transform: rotate(1turn); }
+      }
+    </style>
     <link
       rel="preload"
-      href="./assets/classic-couple-illustration-BmmnFh3U.webp"
+      href="./assets/couple-qxGoLKtO.webp"
       as="image"
       type="image/webp"
       fetchpriority="high"
@@ -31,12 +69,20 @@
       type="font/woff2"
       crossorigin
     />
+    <link
+      rel="preload"
+      href="./fonts/InvitationScript-Regular.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
     <title>박재현 · 박상은, 결혼합니다</title>
-    <script type="module" crossorigin src="./assets/index-5VqjgQVd.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-B3pZz4D9.css">
+    <script type="module" crossorigin src="./assets/index-DMn0Pa7B.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Dl1oFKR6.css">
   </head>
   <body>
     <div id="root"></div>
+    <div id="invitation-loading" role="status" aria-label="청첩장을 불러오는 중"></div>
   </body>
 </html>
